@@ -15,7 +15,7 @@ A comprehensive full-stack life tracking dashboard inspired by gamification prin
 - **Responsive Design**: Beautiful UI that works on desktop and mobile
 - **Real-time Updates**: Data syncs instantly with the backend
 
-## 🚀 Tech Stack
+##  Tech Stack
 
 ### Frontend
 - **HTML5** - Semantic markup
@@ -36,7 +36,7 @@ Before you begin, ensure you have the following installed:
 - **MongoDB** (v4.4 or higher)
 - **npm** or **yarn**
 
-## 🛠️ Installation
+##  Installation
 
 ### 1. Clone the Repository
 
@@ -155,7 +155,7 @@ life-stats-tracker/
 ### Stats
 - `GET /api/stats?userId={userId}` - Get user statistics
 
-## 🎨 Design Features
+##  Design Features
 
 ### Color Scheme
 - Primary: `#6B9FD8` (Blue)
@@ -175,7 +175,7 @@ life-stats-tracker/
 - Interactive hover effects
 - Responsive grid system
 
-## 🔧 Configuration
+##  Configuration
 
 ### Changing the Port
 
@@ -194,7 +194,7 @@ PORT=4000
 MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/life-tracker
 ```
 
-## 📊 Database Schema
+##  Database Schema
 
 ### Habit
 ```javascript
@@ -243,7 +243,7 @@ MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/life-tracker
 }
 ```
 
-## 🚢 Deployment
+##  Deployment
 
 ### Deploy to Heroku
 
@@ -281,7 +281,7 @@ git push heroku main
 2. Add environment variables
 3. Deploy with one click
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
 
@@ -289,7 +289,7 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 This project is licensed under the MIT License.
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### MongoDB Connection Issues
 
@@ -313,7 +313,7 @@ This project is licensed under the MIT License.
 - Ensure CORS is enabled in `server.js`
 - Check that API_URL in `app.js` matches your backend URL
 
-## 🎯 Future Enhancements
+##  Future Enhancements
 
 - [ ] User authentication and registration
 - [ ] Social features (share progress, compete with friends)
@@ -326,7 +326,7 @@ This project is licensed under the MIT License.
 - [ ] Dark mode
 - [ ] Multi-language support
 
-## 💡 Tips for Usage
+##  Tips for Usage
 
 1. **Start Small**: Begin with 2-3 habits and gradually add more
 2. **Be Consistent**: Check in daily for best results
@@ -340,4 +340,3 @@ If you encounter any issues or have questions, please open an issue on GitHub.
 
 ---
 
-Made with ❤️ by Claude | Happy Tracking! 🚀
