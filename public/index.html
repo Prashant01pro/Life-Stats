@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Stats Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">Life Stats</h1>
+                <div class="header-right">
+                    <div class="month-selector">
+                        <button class="month-nav" id="prevMonth">←</button>
+                        <span class="current-month" id="currentMonth"></span>
+                        <button class="month-nav" id="nextMonth">→</button>
+                    </div>
+                    <div class="profile-section">
+                        <div class="level-badge">Lvl <span id="userLevel">1</span></div>
+                        <div class="profile-pic" id="profilePic"></div>
+                        <button class="btn-logout" id="logoutBtn" title="Logout">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Weekly Habit Tracker -->
+            <div class="tracker-column">
+                <section class="card habit-tracker-card">
+                    <div class="tracker-header">
+                        <h2 class="section-title">DAILY HABITS</h2>
+                        <div class="week-navigation">
+                            <button class="week-nav" id="prevWeek">←</button>
+                            <span class="week-label">Week <span id="weekNumber">1</span></span>
+                            <button class="week-nav" id="nextWeek">→</button>
+                        </div>
+                    </div>
+
+                    <!-- Habit Tracker Table -->
+                    <div class="habit-table-container">
+                        <table class="habit-table" id="habitTable">
+                            <thead>
+                                <tr>
+                                    <th class="habit-name-col"></th>
+                                    <!-- Week 1 -->
+                                    <th colspan="7" class="week-header">week 1</th>
+                                    <!-- Week 2 -->
+                                    <th colspan="7" class="week-header week-2">week 2</th>
+                                </tr>
+                                <tr>
+                                    <th class="habit-name-col"></th>
+                                    <!-- Week 1 Days -->
+                                    <th class="day-header">T<br><span class="day-num">1</span></th>
+                                    <th class="day-header">F<br><span class="day-num">2</span></th>
+                                    <th class="day-header">S<br><span class="day-num">3</span></th>
+                                    <th class="day-header">S<br><span class="day-num">4</span></th>
+                                    <th class="day-header">M<br><span class="day-num">5</span></th>
+                                    <th class="day-header">T<br><span class="day-num">6</span></th>
+                                    <th class="day-header">W<br><span class="day-num">7</span></th>
+                                    <!-- Week 2 Days -->
+                                    <th class="day-header week-2-day">T<br><span class="day-num">8</span></th>
+                                    <th class="day-header week-2-day">F<br><span class="day-num">9</span></th>
+                                    <th class="day-header week-2-day">S<br><span class="day-num">10</span></th>
+                                    <th class="day-header week-2-day">S<br><span class="day-num">11</span></th>
+                                    <th class="day-header week-2-day">M<br><span class="day-num">12</span></th>
+                                    <th class="day-header week-2-day">T<br><span class="day-num">13</span></th>
+                                    <th class="day-header week-2-day">W<br><span class="day-num">14</span></th>
+                                </tr>
+                            </thead>
+                            <tbody id="habitTableBody">
+                                <!-- Habits will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Add Habit Button -->
+                    <div class="add-habit-section">
+                        <input type="text" id="habitInput" placeholder="Add new habit..."
+                            class="input-field habit-input">
+                        <button class="btn-add-habit" id="addHabitBtn">+ Add Habit</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar-column">
+                <!-- Stats Overview -->
+                <section class="card stats-card">
+                    <h2 class="section-title">This Month</h2>
+                    <div class="stat-item">
+                        <span class="stat-label">Streak</span>
+                        <span class="stat-value" id="habitStreak">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Completed</span>
+                        <span class="stat-value" id="tasksDone">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Completion</span>
+                        <span class="stat-value" id="completionPercent">0%</span>
+                    </div>
+                </section>
+
+                <!-- Mood Tracking -->
+                <section class="card mood-card">
+                    <h2 class="section-title">Mood</h2>
+                    <div class="mood-input">
+                        <label>Today's Mood</label>
+                        <div class="mood-slider-container">
+                            <input type="range" min="1" max="10" value="5" id="moodSlider" class="mood-slider">
+                            <span class="mood-value" id="moodValue">5</span>
+                        </div>
+                        <button class="btn-secondary" id="saveMoodBtn">Save</button>
+                    </div>
+                    <div class="chart-container-small">
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Analytics -->
+                <section class="card analytics-card">
+                    <h2 class="section-title">Analytics</h2>
+                    <div class="progress-item">
+                        <div class="progress-label">
+                            <span>Consistency</span>
+                            <span class="progress-percent" id="consistencyPercent2">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="consistencyBar"></div>
+                        </div>
+                    </div>
+                    <div class="chart-container-small">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal-content">
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authSubtitle">Login to track your progress</p>
+
+            <form id="authForm">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="input-field" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="input-field" placeholder="Enter password" required>
+                </div>
+
+                <div class="auth-error" id="authError"></div>
+
+                <button type="submit" class="btn-primary" id="authSubmitBtn">Login</button>
+            </form>
+
+            <div class="auth-switch">
+                <span id="authSwitchText">Don't have an account?</span>
+                <a href="#" id="authSwitchLink">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Habit Details -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Edit Habit</h2>
+            <input type="text" id="editHabitName" class="input-field" placeholder="Habit name">
+            <div class="modal-actions">
+                <button class="btn-danger" id="deleteHabitBtn">Delete</button>
+                <button class="btn-primary" id="saveHabitBtn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
